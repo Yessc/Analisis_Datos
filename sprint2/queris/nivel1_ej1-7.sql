@@ -9,14 +9,17 @@ SELECT * FROM transaction;
 SELECT c.country, COUNT(t.id) AS ventas
 FROM company c 
 JOIN transaction t ON c.id = t.company_id
+WHERE t.declined = 0
 GROUP BY c.country;
 
 
 
 #Des de quants països es generen les vendes.
-SELECT COUNT(DISTINCT(c.country)) AS numero_paises
+
+SELECT COUNT(DISTINCT c.country) AS numero_paises
 FROM company c 
-JOIN transaction t ON c.id = t.company_id;
+JOIN transaction t ON c.id = t.company_id
+WHERE t.declined = 0;
 
 
 #Identifica la companyia amb la mitjana més gran de vendes.
@@ -24,7 +27,7 @@ JOIN transaction t ON c.id = t.company_id;
 SELECT c.company_name, ROUND(AVG(amount),2) AS Media_ventas
 FROM transaction t
 JOIN company c ON t.company_id = c.id
-GROUP BY c.company_name
+GROUP BY c.company_name, c.id
 ORDER BY Media_ventas DESC 
 LIMIT 1;  
 
@@ -46,10 +49,8 @@ FROM company
 WHERE id IN (
     SELECT company_id
     FROM transaction
-    GROUP BY company_id
-    HAVING AVG(amount) > (
-        SELECT AVG(amount)
-        FROM transaction
+    WHERE amount> ( SELECT AVG(amount)
+					FROM transaction
     )
 );        
 
@@ -143,5 +144,5 @@ WHERE id = 'b-9999';
 
 
 SELECT *
-FROM credit_card;
+FROM crºedit_card;
 
